@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d1117">
+
+    <script>
+    (() => {
+        try {
+            const saved = localStorage.getItem("painelLinuxTheme");
+            const preference = ["light", "dark", "system"].includes(saved)
+                ? saved
+                : "system";
+
+            const prefersDark = window.matchMedia(
+                "(prefers-color-scheme: dark)"
+            ).matches;
+
+            document.documentElement.dataset.theme =
+                preference === "system"
+                    ? (prefersDark ? "dark" : "light")
+                    : preference;
+        } catch (error) {
+            document.documentElement.dataset.theme = "dark";
+        }
+    })();
+    </script>
+
+    <title>NicolasTI | Painel Linux</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}?v=5">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Nicolas Samuel Corrêa Nascimento</h1>
+        <h2>Técnico em Informática</h2>
+        <p class="subtitle">MONITORAMENTO DE INFRAESTRUTURA LINUX</p>
+
+        <div class="theme-control">
+            <label for="themeSelector">Aparência:</label>
+            <select id="themeSelector" aria-label="Selecionar aparência do painel">
+                <option value="system">Automático</option>
+                <option value="dark">Escuro</option>
+                <option value="light">Claro</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+            <h3>🐧 Sistema</h3>
+
+            <p>Sistema: {{ sistema }}</p>
+            <p>Kernel: {{ kernel }}</p>
+            <p>Hostname: {{ hostname }}</p>
+            <p>IP Local: {{ ip }}</p>
+            <p>🌐 IP Tailscale: {{ tailscale_ip }}</p>
+            <p>👤 Usuário: {{ usuario }}</p>
+            <p>🐍 Python: {{ python }}</p>
+            <p>🕒 Data/Hora: {{ data_hora }}</p>
+        </section>
+
+        <section class="card">
+            <h3>📊 Recursos</h3>
+
+            <p>CPU: {{ cpu }}%</p>
+            <p>🧠 Núcleos: {{ nucleos }}</p>
+            <p>RAM: {{ ram }}%</p>
+            <p>💾 RAM Total: {{ ram_total }} GB</p>
+            <p>💾 RAM Livre: {{ ram_livre }} GB</p>
+            <p>Disco: {{ disco }}%</p>
+            <p>💽 Disco Livre: {{ disco_livre }} GB</p>
+            <p>⏱️ Tempo ligado: {{ dias }}d {{ horas }}h {{ minutos }}min</p>
+        </section>
+
+        <section class="card">
+            <h3>🌐 Rede</h3>
+
+            <p>Status da Internet: {{ internet }}</p>
+            <p>Endereço Flask: http://100.84.198.96:5000</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>NICOLASTI • LINUX INFRASTRUCTURE MONITORING</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='atualizacao.js') }}?v=1"></script>
+    <script src="{{ url_for('static', filename='hud.js') }}?v=2"></script>
+    <script src="{{ url_for('static', filename='tema.js') }}?v=1"></script>
+</body>
+</html>
